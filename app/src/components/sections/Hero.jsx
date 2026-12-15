@@ -52,7 +52,10 @@ export default function Hero() {
   const words = hero.headline.split(' ');
 
   return (
-    <header className="relative -mt-[30px] h-[100svh] min-h-[600px] overflow-hidden bg-ink text-white" id="top">
+    // At least one screen tall (600px minimum), but allowed to grow: on short
+    // screens (e.g. 1440x700, 375x667) the bottom-anchored copy used to push
+    // up under the fixed nav. Fixed in the port; the reference still overlaps.
+    <header className="relative -mt-[30px] flex min-h-[max(600px,100svh)] flex-col overflow-hidden bg-ink text-white" id="top">
       {/* ── Slides ── */}
       <div className="absolute inset-0">
         {slides.map((s, i) => {
@@ -77,8 +80,13 @@ export default function Hero() {
       <div className="hero-shade" />
 
       {/* ── Copy ── */}
-      <Container className="relative z-[2] flex h-full flex-col justify-end pb-[clamp(96px,14vh,140px)]">
-        <h1 className="max-w-[13ch] text-[length:clamp(40px,6.6vw,80px)] font-bold leading-[1.02] tracking-[-0.03em]">
+      {/* pt is the highest the copy may sit. Desktop: clear the fixed nav (it covers ~104px
+          of the hero) plus a 16px gap, the reference's gap at 1745x835. Phones (<=700px): the
+          slide dots sit at 120-164px with their bar at ~142px, so start at 140px, where the
+          reference's headline sits at 375x812. Sizes that already fit are unchanged. */}
+      <Container className="relative z-[2] flex w-full flex-1 flex-col justify-end pb-[clamp(96px,14vh,140px)] pt-[120px] to700:pt-[140px]">
+        {/* Size also follows screen height (10svh) so short desktop windows keep the copy on one screen */}
+        <h1 className="max-w-[13ch] text-[length:clamp(40px,min(6.6vw,10svh),80px)] font-bold leading-[1.02] tracking-[-0.03em]">
           {words.map((w, i) => (
             <Fragment key={i}>
               <span className="hero-word">
