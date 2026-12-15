@@ -28,6 +28,8 @@ npm run build     # production build into dist/
 npm run preview   # serve dist/ locally
 ```
 
+These also work from the project root (one level up). A small `package.json` there forwards `dev`, `build` and `preview` to this folder, and `npm run setup` runs `npm install` here. Extra flags pass through, e.g. `npm run dev -- --port 3000`. Netlify still uses this folder as its Base directory.
+
 ## Where to edit
 
 - **Copy and images:** `src/data/`
