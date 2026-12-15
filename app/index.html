@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Jukka Construction redesign concept</title>
+    <meta
+      name="description"
+      content="Redesign concept for Jukka Construction, owner-led residential builders in Fourways, Johannesburg: new homes, renovations, painting and waterproofing."
+    />
+    <meta name="theme-color" content="#101D4A" />
+
+    <!-- Open Graph / Twitter: the first hero photo as the share image -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jukka Construction redesign concept" />
+    <meta
+      property="og:description"
+      content="Your home, built or renovated on time and on budget. Owner-led residential builders in Fourways, Johannesburg."
+    />
+    <meta property="og:image" content="/img/hero-1.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Poppins for headings and buttons, Open Sans for body copy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Start the first hero photo download before React runs (desktop or phone crop) -->
+    <link rel="preload" as="image" href="/img/hero-1.webp" media="(min-width:700px)" />
+    <link rel="preload" as="image" href="/img/hero-1-m.webp" media="(max-width:699px)" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

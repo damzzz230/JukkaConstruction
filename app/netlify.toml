@@ -1,0 +1,18 @@
+# netlify.toml
+# Build and deploy settings Netlify reads on every deploy of this site.
+
+# Build settings
+[build]
+  command = "npm run build"   # Vite production build
+  publish = "dist"            # Vite writes the finished site here
+
+# Pin Node so Netlify builds match local builds
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback: send every route to index.html so React handles it.
+# The site is a single page today, but this stops a 404 if a deep link is ever added.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

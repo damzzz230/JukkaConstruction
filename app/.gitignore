@@ -1,0 +1,12 @@
+# Dependencies and build output are recreated by npm install / npm run build
+node_modules
+dist
+
+# Local env files: tokens and keys live outside the repo
+.env
+.env.*
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+*.log

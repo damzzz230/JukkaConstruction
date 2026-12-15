@@ -1,0 +1,62 @@
+/**
+ * tokens.css
+ * Brand tokens for the Jukka redesign, lifted 1:1 from the :root block of the
+ * original static index.html. tailwind.config.js points its colours, fonts,
+ * radius and easings at these variables, so a colour only ever changes here.
+ * Used in: src/index.css (imported first)
+ */
+:root {
+  color-scheme: light;
+
+  /* ── Core brand (from the original :root) ── */
+  --navy: #101d4a;   /* primary brand colour: text on gold, active states */
+  --ink: #0c1433;    /* body text and dark sections */
+  --gold: #eebe29;   /* main call-to-action colour */
+  --gold2: #f5cf55;  /* gold hover */
+  --paper: #f4f5f9;  /* light grey section background */
+  --line: #e2e5ee;   /* hairlines and card borders */
+  --mute: #555e73;   /* secondary text */
+  --white: #fff;
+  --black: #000;     /* demo strip background */
+
+  /* ── Supporting colours the original used inline ── */
+  --gold-deep: #c99a10;      /* 2px "pressed" shadow under gold buttons */
+  --mist: #b8bfd3;           /* secondary text on dark backgrounds */
+  --demo-text: #c9cedc;      /* concept strip text */
+  --hero-text: #e4e7f0;      /* hero sub-headline */
+  --proof-text: #d5d9e5;     /* hero proof row */
+  --caption-text: #c3c9d8;   /* hero photo caption */
+  --trust-text: #dce1ee;     /* credentials marquee text */
+  --final-text: #dce0ea;     /* final CTA paragraph */
+  --vs-muted: #aeb5c9;       /* "usual experience" column text */
+  --vs-icon: #6c7390;        /* "usual experience" cross icons */
+  --control: #b9bfce;        /* radio rings, checkbox border, empty dial value */
+  --compare-bg: #ddd;        /* before/after frame while images load */
+  --tick-minor: #aeb4c4;     /* budget ruler small ticks */
+  --tick-major: #7d8498;     /* budget ruler large ticks */
+  --disabled-bg: #e6e8ef;    /* disabled button background */
+  --disabled-text: #8a90a2;  /* disabled button text */
+  --error-line: #c8312b;     /* invalid input border */
+  --error-text: #b3261e;     /* invalid input message */
+  --placeholder: #757575;    /* matches the browser default placeholder grey */
+  --tier-warm: #f3d98a;      /* "Warm lead" badge in the behind-the-scenes panel */
+  --tier-cold: #c9cfdd;      /* "Not ready yet" badge */
+  --code-bg: #0a1233;        /* conversion-event preview block */
+  --code-text: #d7dcea;
+
+  /* Shade used for every photo overlay (hero, final CTA): rgb(8 13 34) */
+  --shade: 8, 13, 34;
+  /* Navy and ink as rgb channels for translucent shadows and tags */
+  --navy-rgb: 16, 29, 74;
+  --ink-rgb: 12, 20, 51;
+  --gold-rgb: 238, 190, 41;
+
+  /* ── Shape and motion ── */
+  --r: 12px;                                   /* standard image radius */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);       /* soft ease-out used everywhere */
+  --spring: cubic-bezier(0.34, 1.4, 0.5, 1);    /* small overshoot for taps and ticks */
+
+  /* ── Type ── */
+  --font-display: Poppins, system-ui, sans-serif;
+  --font-body: 'Open Sans', system-ui, sans-serif;
+}
